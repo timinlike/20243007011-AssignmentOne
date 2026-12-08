@@ -1,5 +1,6 @@
 package com.example.assignmentone;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
@@ -41,6 +42,8 @@ public class MainActivity extends AppCompatActivity {
                 "Facilities clicked",
                 Toast.LENGTH_SHORT
         ).show();
+
+        openDetail(0);
     }
 
     public void eventsClicked(View view) {
@@ -49,6 +52,8 @@ public class MainActivity extends AppCompatActivity {
                 "Events clicked",
                 Toast.LENGTH_SHORT
         ).show();
+
+        openDetail(1);
     }
 
     public void clubsClicked(View view) {
@@ -57,6 +62,8 @@ public class MainActivity extends AppCompatActivity {
                 "Clubs clicked",
                 Toast.LENGTH_SHORT
         ).show();
+
+        openDetail(2);
     }
 
     public void supportClicked(View view) {
@@ -65,5 +72,14 @@ public class MainActivity extends AppCompatActivity {
                 "Support clicked",
                 Toast.LENGTH_SHORT
         ).show();
+
+        openDetail(3);
+    }
+
+    /** Opens DetailActivity with the selected topic's array index. */
+    private void openDetail(int topicIndex) {
+        Intent intent = new Intent(this, DetailActivity.class);
+        intent.putExtra(DetailActivity.EXTRA_TOPIC_INDEX, topicIndex);
+        startActivity(intent);
     }
 }
