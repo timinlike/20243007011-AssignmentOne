@@ -43,7 +43,7 @@ public class MainActivity extends AppCompatActivity {
                 Toast.LENGTH_SHORT
         ).show();
 
-        openDetail(0);
+        openDetail(0, "Facilities");
     }
 
     public void eventsClicked(View view) {
@@ -53,7 +53,7 @@ public class MainActivity extends AppCompatActivity {
                 Toast.LENGTH_SHORT
         ).show();
 
-        openDetail(1);
+        openDetail(1, "Events");
     }
 
     public void clubsClicked(View view) {
@@ -63,7 +63,7 @@ public class MainActivity extends AppCompatActivity {
                 Toast.LENGTH_SHORT
         ).show();
 
-        openDetail(2);
+        openDetail(2, "Clubs");
     }
 
     public void supportClicked(View view) {
@@ -73,13 +73,14 @@ public class MainActivity extends AppCompatActivity {
                 Toast.LENGTH_SHORT
         ).show();
 
-        openDetail(3);
+        openDetail(3, "Support");
     }
 
-    /** Opens DetailActivity with the selected topic's array index. */
-    private void openDetail(int topicIndex) {
+    /** Opens DetailActivity with the selected topic's index and name. */
+    private void openDetail(int topicIndex, String topicName) {
         Intent intent = new Intent(this, DetailActivity.class);
         intent.putExtra(DetailActivity.EXTRA_TOPIC_INDEX, topicIndex);
+        intent.putExtra(DetailActivity.EXTRA_TOPIC_NAME, topicName);
         startActivity(intent);
     }
 }
